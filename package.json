@@ -1,7 +1,20 @@
 {
   "name": "reprolab",
   "version": "1.0.0-rc.2",
-  "private": true,
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public",
+    "tag": "next"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gdiras09-wq/ReproLab.git"
+  },
+  "homepage": "https://github.com/gdiras09-wq/ReproLab#readme",
+  "bugs": {
+    "url": "https://github.com/gdiras09-wq/ReproLab/issues"
+  },
+  "keywords": ["playwright", "testing", "trace", "race-condition", "regression-testing"],
   "description": "Local Playwright workflow checks, trace analysis and response-order regression tests.",
   "bin": {
     "reprolab": "./src/cli.mjs"

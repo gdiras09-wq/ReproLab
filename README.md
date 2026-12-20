@@ -12,7 +12,13 @@ A search for `cats` finishes first. An older response for `cat` arrives later an
 
 ## Quick start
 
-**1.0.0-rc.2** is a local release candidate. Start from a source checkout with Node.js 24 and npm. Run the following commands in the folder containing `package.json`. On Windows with Edge installed, skip the Chromium download.
+Use Node.js 24 and npm. The prerelease channel is `next`. For the registry build, run this from a folder where you want to keep local reports.
+
+```sh
+npx reprolab@next
+```
+
+Browser checks need installed Edge on Windows or a Playwright Chromium installation. To run **1.0.0-rc.2** from a source checkout, use the commands below in the folder containing `package.json`. On Windows with Edge installed, skip the Chromium download.
 
 ```sh
 npm ci

@@ -2,6 +2,12 @@
 
 [Overview](../README.md) · [First demo](walkthrough.md) · [Reference](reference.md)
 
+## From the npm prerelease channel
+
+Run `npx reprolab@next` for the prerelease channel or `npx reprolab@1.0.0-rc.2` for this version. The dashboard prints its local address. To skip automatic browser opening, use `npx reprolab@next --no-open`.
+
+The CLI needs a browser for replay and page checks. If Edge is unavailable, use the source setup below to install the matching Chromium build. If the registry returns `E404` or `ETARGET`, use the [GitHub release](https://github.com/gdiras09-wq/ReproLab/releases/tag/v1.0.0-rc.2) or a source checkout.
+
 ## From a source checkout
 
 Use Node.js 24 and npm. The package declares Node.js 22 or newer. Local release testing used Node.js 24 on Windows.
@@ -48,7 +54,7 @@ These commands assume Edge is installed. If needed, run `npx.cmd playwright inst
 
 ## Try the local package
 
-The release candidate is private. Use the archive you build locally. A bare registry command may resolve to another package.
+To test a build before publishing, run both commands from the checkout root. The second command uses the local archive.
 
 ```sh
 npm pack --ignore-scripts
