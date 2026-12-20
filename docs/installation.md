@@ -6,7 +6,14 @@
 
 Use Node.js 24 and npm. The package declares Node.js 22 or newer. Local release testing used Node.js 24 on Windows.
 
-Open a terminal in the extracted repository, alongside `package.json` and `package-lock.json`. Run these commands once for a fresh checkout.
+Clone the repository or download the source archive from [GitHub](https://github.com/gdiras09-wq/ReproLab).
+
+```sh
+git clone https://github.com/gdiras09-wq/ReproLab.git
+cd ReproLab
+```
+
+Open a terminal in the repository, alongside `package.json` and `package-lock.json`. Run these commands once for a fresh checkout.
 
 ```sh
 node --version

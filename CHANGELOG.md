@@ -1,6 +1,8 @@
 # Release notes
 
-## Unreleased
+## 1.0.0-rc.2
+
+Automatic test discovery for local apps. Review generated selectors, select independent checks for controls and links, and export numbered results as a PDF. Manual workflows remain available.
 
 - Discover linked pages, generate link and form workflows, and save reviewed plans locally.
 - Report blocked request counts consistently and show path mismatches in the dashboard.
@@ -9,10 +11,6 @@
 - Show CLI help without launching the dashboard. Check the installed package and saved-plan replay in CI.
 - Warn about blocked service workers and skip hash-query routes in section checks.
 - Preserve readiness markers during request sorting and report missing requests separately from browser timeouts.
-
-## 1.0.0-rc.2
-
-Automatic test discovery for local apps. Review generated selectors, select independent checks for controls and links, and export numbered results as a PDF. Manual workflows remain available.
 
 ## 1.0.0-rc.1
 

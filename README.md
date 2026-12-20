@@ -1,5 +1,7 @@
 # ReproLab
 
+[![ReproLab checks](https://github.com/gdiras09-wq/ReproLab/actions/workflows/reprolab.yml/badge.svg?branch=main)](https://github.com/gdiras09-wq/ReproLab/actions/workflows/reprolab.yml)
+
 **Turn a timing-dependent UI bug into a repeatable Playwright test.**
 
 A search for `cats` finishes first. An older response for `cat` arrives later and overwrites the result. ReproLab replays the same actions with different response orders, checks the visible text and trims the steps needed to reproduce the mismatch.
@@ -54,3 +56,7 @@ The failing result on the first build confirms that the test catches the known b
 - Keep `artifacts/` private. Recordings, generated tests and reports can contain application data. Saved plans omit fill values but retain URLs, selectors and expected text.
 
 [Contributing](CONTRIBUTING.md) · [Release notes](CHANGELOG.md)
+
+## License
+
+[MIT](LICENSE) © 2026 gdiras09-wq.
