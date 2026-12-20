@@ -1,0 +1,47 @@
+name: ReproLab checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  investigate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Check the installed CLI outside the checkout
+        run: |
+          archive=$(npm pack --silent --ignore-scripts --pack-destination "$RUNNER_TEMP")
+          cd "$(mktemp -d)"
+          npm install --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/$archive"
+          ./node_modules/.bin/reprolab start --help
+          ./node_modules/.bin/reprolab investigate node_modules/reprolab/examples/search.json
+      - run: npx playwright install --with-deps chromium
+      - run: node examples/dashboard-check.mjs
+      - run: node examples/layout-check.mjs
+      - run: npm run test:studio
+      - run: npm run test:project
+      - run: npm run test:workflow
+      - run: npm run test:plans
+      - run: npm run test:discovery
+      - run: npm run test:swagger
+      - run: npm run demo:trace
+      - run: npm run scan
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reprolab-reports
+          path: |
+            artifacts/scan-*/index.html
+            artifacts/scan-*/*.html
+            artifacts/scan-*/results.json
+            artifacts/repro-*.html
+          retention-days: 7

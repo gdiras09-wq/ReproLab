@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReproLab · Trace explorer</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><header><div class="wrap">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#6658ed"/><path d="M8 10h9a7 7 0 0 1 0 14H9m4-5-5 5 5 5" transform="translate(0 -2)" stroke="white" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="m13 13 6 4-6 4z" fill="#ccfbef"/></svg>
+<strong>ReproLab</strong><span class="version">v1.0 RC2</span>
+<nav aria-label="Workspace"><button id="traceTab" aria-pressed="true" data-icon="trace">Trace explorer</button><button id="projectTab" aria-pressed="false" data-icon="folder">Project check</button><button id="flowTab" aria-pressed="false" data-icon="flow">Workflows</button></nav>
+<span id="connection">Local session</span><button id="theme">Light mode</button></div></header>
+<div id="flows" class="wrap" hidden>
+<div class="intro"><h1>Workflows</h1><p>Discover page checks, build a test plan or replay a saved workflow.</p>
+<div class="shortcuts"><button data-jump="discoveryUrl" data-icon="search">Discover</button><button data-jump="flowUrl" data-icon="flow">Test plan</button><button data-jump="savedPlans" data-icon="save">Saved plans</button><button data-jump="workflowResults" data-icon="chart">Results</button></div></div>
+<section id="discovery">
+<h2 data-icon="search">Automatic test discovery</h2>
+<form id="discoverForm"><input id="discoveryUrl" aria-label="Page to discover" required placeholder="http://localhost:3000/admin/" autocomplete="off">
+<button id="discoverBtn" class="primary">Discover Tests</button></form>
+<small>Use a disposable local app. Discovery reads visible controls without clicking them.</small>
+<div id="discoveryStatus" role="status"></div>
+<div id="discoveryBlocks"></div>
+<div id="discoveryBody" hidden>
+<div id="pageScan" hidden>
+<h2>Discover linked pages</h2>
+<p>Choose up to five links from this page. Each opens in a fresh session. Even a page load can change data.</p>
+<div id="pageLinks"></div>
+<button type="button" id="scanPages" disabled>Scan selected pages</button>
+<p id="scanStatus" role="status"></p>
+</div>
+<div id="suggestions"></div>
+<label><input type="checkbox" id="reviewTests"> I reviewed the selection. Link tests follow destinations and may change app data.</label>
+<div class="line"><button id="runTests" class="primary" disabled>Run Tests</button><small id="selection"></small></div>
+</div>
+<div id="discoveryResults" aria-live="polite"></div>
+</section>
+<div class="flowgrid">
+<section><h2 data-icon="flow">Test plan</h2>
+<form id="plan">
+<label>Starting URL<input id="flowUrl" required type="url" placeholder="http://localhost:3000/"></label>
+<small id="targetHint">Use Discover Tests to pick controls or enter selectors manually.</small>
+<div id="generator" hidden>
+<label>Choose a link or form<select id="linkPlan"></select></label>
+<small id="planPreview"></small>
+<button type="button" id="generatePlan">Generate workflow</button>
+</div>
+<div class="stepTitle"><h3>Steps</h3><button type="button" id="addStep">+ Add step</button></div>
+<div id="steps"></div>
+<details class="help"><summary>How to set targets</summary><small>Use CSS selectors such as #search. Expected text must match the whole visible element. Paths include query and fragment.</small></details>
+<label><input id="visual" type="checkbox"> Save final screenshot and compare future runs</label>
+<small>Captures the 1280 × 720 viewport. Results stay in local artifacts. Use synthetic data only.</small>
+<label><input id="confirmPlan" type="checkbox" required> I reviewed the actions and am using a disposable test app. Clicks may change data.</label>
+<button class="primary" id="runFlow">Run workflow</button>
+</form></section>
+<div class="rail">
+<section><h2 data-icon="chart">Results</h2><div id="workflowResults" role="status" tabindex="-1"><h2>Ready for a test run</h2><p>Only expected outcomes count toward the score. External requests, WebSockets and methods other than GET and HEAD are restricted.</p></div></section>
+<section><h2 data-icon="save">Save &amp; replay</h2>
+<fieldset id="savedPlans" aria-label="Saved plans" tabindex="-1">
+<label>Saved plans<select id="planList"></select></label>
+<div class="line"><button id="loadPlan">Load</button><button id="copyPlan">Duplicate</button><button id="exportPlan">Export JSON</button><button id="deletePlan">Delete</button></div>
+<label>Plan name<input id="planName" maxlength="80" placeholder="Admin to Cashier" autocomplete="off"></label>
+<small>Only use sample data. URLs, selectors and expected text stay in plain text. Fill values are omitted.</small>
+<div class="line"><button id="savePlan">Save current plan</button><button id="importPlan">Import JSON</button></div>
+<input hidden type="file" id="planFile" accept=".json,application/json">
+<small id="planMessage" role="status"></small>
+</fieldset></section></div>
+</div></div>
+<div id="project" class="wrap" hidden>
+<div class="intro"><h1>Project check</h1><p>Explore your project folder or check a page on your running local app.</p></div>
+<div class="projectgrid">
+<div class="rail">
+<section><h2 data-icon="folder">Inspect project files</h2>
+<p>Inspect file names and dependency manifests in this browser. No project code runs and the folder stays on your device.</p>
+<button id="pick" class="primary">Select project folder</button>
+<input id="folder" type="file" webkitdirectory multiple hidden>
+<div id="overview" aria-live="polite"></div></section>
+<section><h2 data-icon="chart">Compare saved reports</h2>
+<p>Choose two JSON reports from the same page. Files stay in this browser.</p>
+<div class="reportFiles">
+<label>Before <input type="file" accept=".json" id="before"></label>
+<label>After <input type="file" accept=".json" id="after"></label>
+<div id="comparison" aria-live="polite"></div>
+</div></section></div>
+<section><h2 data-icon="browser">Check a local page</h2>
+<p>Start your test app as usual. Enter one localhost page to check its initial load, API responses and browser errors.</p>
+<form id="check" novalidate><label for="pageURL">Running app URL</label>
+<input type="url" required id="pageURL" aria-describedby="urlHelp" placeholder="http://localhost:3000/students">
+<small id="urlHelp">Paste the address you use to open your project. Selecting a folder does not start the app.</small>
+<label><input id="layout" type="checkbox" checked> Check desktop, tablet and mobile layouts</label>
+<small>Tests visible controls, labels, images and section links by resizing the same page. No buttons are pressed or forms submitted.</small>
+<label><input id="socket" type="checkbox"> Allow local Socket.IO for this check</label>
+<small>Only for a trusted test app. This allows polling POSTs and WebSocket messages at /socket.io/ on the same host and port. The app can send data and change server state.</small>
+<label><input id="record" type="checkbox"> Save a Playwright recording</label>
+<small>Recordings can contain private data. Use sample accounts and data only.</small>
+<button class="primary" id="checkButton">Check page</button>
+<div id="checkStatus" role="status" aria-live="polite"></div></form>
+<div id="findings" aria-live="polite"></div>
+<small>One page load plus one second of observation. No sign-in, form submission or navigation tests. External requests and non-read operations may be blocked.</small>
+</section></div></div>
+<main class="wrap"><div class="intro"><h1>Trace explorer</h1><p>Inspect Playwright recordings and test how response order affects your app.</p></div>
+<div id="message" role="alert" hidden></div>
+<div class="grid"><aside>
+<button id="drop"><svg viewBox="0 0 24 24" width="23" height="23" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M12 16V3m-6 6 6-6 6 6M3 14v6h18v-6"/></svg>
+<strong>Drop a trace or browse</strong><small>Playwright ZIP · Up to 32 MiB</small></button>
+<input id="file" type="file" accept=".zip" hidden>
+<div class="line"><h2 data-icon="stack">Trace library</h2><span id="count"></span></div>
+<input id="search" type="search" placeholder="Find a trace…" aria-label="Find a trace">
+<div id="library"></div>
+</aside>
+<section class="traceBody"><div class="line"><span class="label" id="kind"></span><b id="status"></b></div>
+<h2 id="name"></h2>
+<p id="description"></p>
+<form id="actions"><input id="url" autocomplete="off" aria-label="Running local application origin" placeholder="http://localhost:3000"><button id="run" class="primary">▶ Run demo</button></form>
+<p id="phase" role="status"></p>
+<div id="stats"></div>
+<div class="line"><h2 data-icon="trace" id="requestTitle">Requests</h2><small id="timing"></small></div>
+<div id="requests"></div>
+<div class="line"><h2 data-icon="flow">Response orders</h2><small id="done"></small></div>
+<div id="trials"></div>
+<div id="exports"></div>
+</section></div>
+<footer>Local workspace · Only use trusted recordings and disposable test data. Imports and reports stay in your project’s artifacts folder.</footer></main><script type="module" src="/project-ui.js"></script><script type="module" src="/workflow.js"></script></body></html>

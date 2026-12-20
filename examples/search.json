@@ -1,0 +1,18 @@
+{
+  "path": "/",
+  "steps": [
+    { "emitClick": "#theme" },
+    { "fill": "#query", "value": "cat" },
+    { "emitClick": "#search" },
+    { "emitClick": "#theme" },
+    { "fill": "#query", "value": "cats" },
+    { "emitClick": "#search" },
+    { "emitClick": "#help" }
+  ],
+  "responses": [
+    { "path": "/search?q=cat", "json": {"result":"cat"}, "processed": "#done-cat" },
+    { "path": "/search?q=cats", "json": {"result":"cats"}, "processed": "#done-cats" }
+  ],
+  "selector": "#result",
+  "expected": "cats"
+}

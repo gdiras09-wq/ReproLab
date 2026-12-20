@@ -1,0 +1,56 @@
+# ReproLab
+
+**Turn a timing-dependent UI bug into a repeatable Playwright test.**
+
+A search for `cats` finishes first. An older response for `cat` arrives later and overwrites the result. ReproLab replays the same actions with different response orders, checks the visible text and trims the steps needed to reproduce the mismatch.
+
+[Install](docs/installation.md) · [Try the demo](docs/walkthrough.md) · [Reference](docs/reference.md) · [Compatibility](docs/phase-3-compatibility.md)
+
+![ReproLab showing the search demo with two requests and two possible delivery orders](docs/trace-explorer.png)
+
+## Quick start
+
+**1.0.0-rc.2** is a local release candidate. Start from a source checkout with Node.js 24 and npm. Run the following commands in the folder containing `package.json`. On Windows with Edge installed, skip the Chromium download.
+
+```sh
+npm ci
+npx playwright install chromium
+npm start
+```
+
+Open **Trace explorer**, choose **Search race demo**, then select **Run demo**. ReproLab starts its own temporary app. When the status reads **Reproduced**, download the HTML report, Playwright test or Markdown issue draft.
+
+The [installation guide](docs/installation.md) covers Windows, local package installation and common startup errors.
+
+## Choose a starting point
+
+| What you have | Where to start | What you get |
+| --- | --- | --- |
+| A Playwright trace from a flaky test | [Trace explorer](docs/reference.md#trace-explorer) | A preview of overlapping requests, replay results and a regression test for verified mismatches |
+| A project folder or running local page | [Project check](docs/reference.md#project-check) | Project metadata, browser diagnostics, layout checks and comparable JSON reports |
+| A user journey to repeat after a change | [Workflows](docs/reference.md#workflows) | Suggested checks, editable plans, screenshot comparisons and PDF reports |
+| A directory of recordings | [Batch investigations](docs/reference.md#batch-investigations) | A searchable local HTML dashboard and machine-readable results |
+
+## Verify the fix
+
+```sh
+npm run demo:trace
+```
+
+This records three searches, tests six response orders and runs a generated regression test against two builds. Look for both lines.
+
+```text
+Buggy build: FAIL as expected
+Fixed build: PASS
+```
+
+The failing result on the first build confirms that the test catches the known bug. Follow the [illustrated walkthrough](docs/walkthrough.md) to interpret the evidence and try your own app.
+
+## Scope and privacy
+
+- Trace replay supports one browser context, one page navigation, two to four distinct overlapping same-origin JSON GET responses and one positive text assertion. See the [recording requirements](docs/reference.md#run-a-trace).
+- A mismatch shows that response order affects the selected text. A passing workflow covers only the expected outcomes you configured.
+- Use trusted recordings, a disposable app and sample data. Replaying actions can change server state. Service worker and network restrictions can also affect what renders.
+- Keep `artifacts/` private. Recordings, generated tests and reports can contain application data. Saved plans omit fill values but retain URLs, selectors and expected text.
+
+[Contributing](CONTRIBUTING.md) · [Release notes](CHANGELOG.md)

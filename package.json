@@ -1,0 +1,49 @@
+{
+  "name": "reprolab",
+  "version": "1.0.0-rc.2",
+  "private": true,
+  "description": "Local Playwright workflow checks, trace analysis and response-order regression tests.",
+  "bin": {
+    "reprolab": "./src/cli.mjs"
+  },
+  "scripts": {
+    "start": "node src/start.mjs",
+    "test:studio": "node examples/studio-check.mjs",
+    "test:project": "node examples/project-check.mjs",
+    "test:workflow": "node examples/workflow-check.mjs",
+    "test:plans": "node examples/plans-check.mjs",
+    "test:discovery": "node examples/discovery-check.mjs",
+    "scan": "node src/cli.mjs scan",
+    "demo": "node examples/demo.mjs",
+    "demo:trace": "node examples/demo.mjs --trace",
+    "test:swagger": "node examples/swagger.mjs && node examples/swagger.mjs --parallel",
+    "test:compatibility": "node examples/compatibility.mjs",
+    "docs:screenshots": "node examples/docs-check.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "investigate": "node src/cli.mjs"
+  },
+  "files": [
+    "src/",
+    "studio/",
+    "examples/app.mjs",
+    "examples/search.json",
+    "docs/*.png",
+    "docs/installation.md",
+    "docs/walkthrough.md",
+    "docs/reference.md",
+    "docs/phase-3-compatibility.md",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "swagger-ui-dist": "^5.36.0"
+  },
+  "dependencies": {
+    "@playwright/test": "^1.66.1",
+    "fflate": "^0.8.4"
+  }
+}
