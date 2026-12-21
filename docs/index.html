@@ -31,7 +31,7 @@
 <header><div class="wrap bar">
   <a class="brand" href="./"><img src="./mark.svg" width="35" height="35" alt="">ReproLab</a>
   <nav aria-label="Main">
-    <a href="#demo">Demo</a><a href="#tour">Product tour</a>
+    <a href="#demo">Demo</a><a href="#video">Video</a><a href="#tour">Product tour</a>
     <a href="https://github.com/gdiras09-wq/ReproLab/blob/main/docs/installation.md">Docs</a>
   </nav>
   <a class="github" href="https://github.com/gdiras09-wq/ReproLab"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a>
@@ -83,6 +83,17 @@
     </div>
   </section>
 </div></div>
+<section id="video" class="wrap" style="padding-top:56px">
+  <div class="eyebrow">Video walkthrough · 30 seconds</div>
+  <h2>From stale result to regression test</h2>
+  <video controls playsinline preload="none" poster="./demo-poster.jpg" width="1440" height="900" style="display:block;width:100%;height:auto;border-radius:16px;margin:24px 0 12px" aria-label="ReproLab search race walkthrough with on-screen captions">
+    <source src="./reprolab-demo.mp4" type="video/mp4">
+  </video>
+  <details><summary>Read the walkthrough</summary>
+    <p>Search for “cat”, then “cats”. In the simulation, the latest search wins when replies arrive in order. Reverse them and the older “cat” reply overwrites “cats”.</p>
+    <p>Run <code>npx reprolab</code> locally. In Trace explorer, choose <strong>Search race demo</strong> and click <strong>Run demo</strong>. The first order passes and the reverse order fails. Download the Playwright test to check your fix.</p>
+  </details>
+</section>
 <section id="tour" class="wrap">
   <div class="eyebrow">Product tour</div>
   <div class="tourHead"><h2>Inside ReproLab</h2>

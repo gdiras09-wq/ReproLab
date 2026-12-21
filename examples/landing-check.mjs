@@ -7,7 +7,7 @@ import {launchBrowser} from '../src/browser.mjs';
 
 await mkdir('artifacts',{recursive:true});
 const folder=await mkdtemp('artifacts/landing-');
-const types={'.html':'text/html','.svg':'image/svg+xml','.css':'text/css','.js':'text/javascript','.png':'image/png'};
+const types={'.html':'text/html','.svg':'image/svg+xml','.css':'text/css','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.mp4':'video/mp4'};
 const server=createServer(async(req,res)=>{
   const file=req.url==='/ReproLab/'?'index.html':req.url.match(/^\/ReproLab\/([\w.-]+)$/)?.[1];
   if(!file||!types[extname(file)]) return res.writeHead(404).end();
@@ -26,6 +26,11 @@ try{
   // Avoid modifying the host clipboard during tests.
   await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async value=>window.copiedText=value}}));
   await page.goto('http://127.0.0.1:'+server.address().port+'/ReproLab/');
+  const video=page.locator('#video video');
+  await expect(video).toHaveAttribute('controls','');
+  const movie=await page.request.get(await video.locator('source').evaluate(node=>node.src));
+  expect(movie.ok()).toBe(true);
+  expect((await movie.body()).toString('ascii',4,8)).toBe('ftyp');
   console.log(folder);
   for(const width of [1440,1024,900,768,390,320]){
     await page.setViewportSize({width,height:920});
