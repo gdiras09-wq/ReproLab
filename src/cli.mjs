@@ -5,7 +5,7 @@ import {scan, hint} from './scan.mjs';
 import {launchBrowser} from './browser.mjs';
 
 const usage = [
-  'ReproLab 1.0 RC2  •  Playwright response-order investigation',
+  'ReproLab 1.0 RC3  •  Playwright response-order investigation',
   '  npx reprolab               Open the local dashboard (add --no-open to skip the browser)',
   '  npx reprolab scan [folder or trace.zip] [--base-url http://localhost:3000]',
   '  npx reprolab investigate scenario.json [http://localhost:3000]',

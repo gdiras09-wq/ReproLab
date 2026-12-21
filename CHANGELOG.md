@@ -1,5 +1,9 @@
 # Release notes
 
+## 1.0.0-rc.3
+
+Updated npm keywords, description and homepage. The README now links to the demo video and a guide to reproducing stale search results. Replay behavior is unchanged.
+
 ## 1.0.0-rc.2
 
 Automatic test discovery for local apps. Review generated selectors, select independent checks for controls and links, and export numbered results as a PDF. Manual workflows remain available.

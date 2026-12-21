@@ -26,7 +26,7 @@ td,th{padding:12px;border-bottom:1px solid #344258}
 i{position:absolute;background:#67e8cb;height:100%;min-width:2px;border-radius:4px}
 .lane[open] i{background:#ffa48e}h2{margin-bottom:8px}label{cursor:pointer}
 body:has(#mismatches:checked) tbody tr:not(:has(.Mismatch)){display:none}
-</style><header>REPROLAB / 1.0 RC2</header><h1>Response order analysis</h1>
+</style><header>REPROLAB / 1.0 RC3</header><h1>Response order analysis</h1>
 <p><strong>${escape(summary)}</strong><br>${escape(explain(scenario,trials))}</p>
 ${timeline(scenario.timing)}
 <details open><summary>${scenario.steps.length} actions · ${scenario.responses.length} API calls</summary>

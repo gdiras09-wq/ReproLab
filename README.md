@@ -20,7 +20,7 @@ Use Node.js 24 and npm. The prerelease channel is `next`. For the registry build
 npx reprolab@next
 ```
 
-Browser checks need installed Edge on Windows or a Playwright Chromium installation. To run **1.0.0-rc.2** from a source checkout, use the commands below in the folder containing `package.json`. On Windows with Edge installed, skip the Chromium download.
+Browser checks need installed Edge on Windows or a Playwright Chromium installation. To run **1.0.0-rc.3** from a source checkout, use the commands below in the folder containing `package.json`. On Windows with Edge installed, skip the Chromium download.
 
 ```sh
 npm ci

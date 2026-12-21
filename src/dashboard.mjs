@@ -17,7 +17,7 @@ article[hidden]{display:none}article div{flex:1 1 380px;min-width:0;overflow-wra
 article p{margin:5px 0 0;font-size:14px}article b{font:600 14px monospace;min-width:115px;color:#97c6ff}
 .Passed{color:#67e8cb}.Error,.Reproduced,.Inconclusive{color:#ffae89}.Skipped{color:#c6b7fc}
 a{color:#82e8db;text-underline-offset:4px}footer{padding:18px 0;color:#acbdd6}
-</style><main><header>REPROLAB / 1.0 RC2 <span>${replay?'LOCAL REPLAY':'OFFLINE PREVIEW'}</span></header>
+</style><main><header>REPROLAB / 1.0 RC3 <span>${replay?'LOCAL REPLAY':'OFFLINE PREVIEW'}</span></header>
 <h1>Trace investigations</h1><p>${replay?'Each replay uses an isolated browser context.':'No browser actions ran. Supply --base-url to replay against a local app.'}</p>
 <nav><button aria-pressed="true" data-key="">All · ${rows.length}</button>
 ${groups.map(([s,list])=>'<button aria-pressed="false" data-key="'+s+'">'+s+' · '+list.length+'</button>').join('')}

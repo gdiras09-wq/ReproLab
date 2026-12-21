@@ -4,9 +4,9 @@
 
 ## From the npm prerelease channel
 
-Run `npx reprolab@next` for the prerelease channel or `npx reprolab@1.0.0-rc.2` for this version. The dashboard prints its local address. To skip automatic browser opening, use `npx reprolab@next --no-open`.
+Run `npx reprolab@next` for the prerelease channel or `npx reprolab@1.0.0-rc.3` for this version. The dashboard prints its local address. To skip automatic browser opening, use `npx reprolab@next --no-open`.
 
-The CLI needs a browser for replay and page checks. If Edge is unavailable, use the source setup below to install the matching Chromium build. If the registry returns `E404` or `ETARGET`, use the [GitHub release](https://github.com/gdiras09-wq/ReproLab/releases/tag/v1.0.0-rc.2) or a source checkout.
+The CLI needs a browser for replay and page checks. If Edge is unavailable, use the source setup below to install the matching Chromium build. If the registry returns `E404` or `ETARGET`, use the [GitHub release](https://www.npmjs.com/package/reprolab/v/1.0.0-rc.3) or a source checkout.
 
 ## From a source checkout
 
@@ -58,7 +58,7 @@ To test a build before publishing, run both commands from the checkout root. The
 
 ```sh
 npm pack --ignore-scripts
-npx --package=./reprolab-1.0.0-rc.2.tgz reprolab --no-open
+npx --package=./reprolab-1.0.0-rc.3.tgz reprolab --no-open
 ```
 
 Use the filename printed by `npm pack` if it differs. The archive contains the CLI, dashboard and built-in example. Development scripts such as `npm run demo:trace` need the checkout. npm may fetch dependencies if they are absent from its cache.

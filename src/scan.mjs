@@ -46,7 +46,7 @@ export async function scan(input,url,getBrowser) {
   const project = (await readdir('.')).find(f=>/^playwright\.config\.[cm]?[jt]s$/.test(f));
   const files = await discover(input);
   const color = (n,s)=>process.stdout.isTTY && process.env.NO_COLOR===undefined ? '\x1b['+n+'m'+s+'\x1b[0m' : s;
-  console.log(color(36,'ReproLab 1.0 RC2')+'  /  '+(project || 'Standalone traces')+'  /  '+(url?'Replay':'Preview'));
+  console.log(color(36,'ReproLab 1.0 RC3')+'  /  '+(project || 'Standalone traces')+'  /  '+(url?'Replay':'Preview'));
   if (!files.length) throw new Error('No ZIP files found. Run npm run demo:trace or pass a Playwright trace folder.');
   await mkdir('artifacts',{recursive:true});
   const folder = await mkdtemp(join('artifacts','scan-'));

@@ -2,7 +2,7 @@ import {spawn} from 'node:child_process';
 import {studio} from './studio.mjs';
 
 const app=await studio();
-console.log('ReproLab 1.0 RC2   '+app.origin+'\nLocal files   '+app.folder+'\nPress Ctrl+C to stop.');
+console.log('ReproLab 1.0 RC3   '+app.origin+'\nLocal files   '+app.folder+'\nPress Ctrl+C to stop.');
 if(!process.argv.includes('--no-open')) {
   const [cmd,...args]=process.platform==='win32' ? ['rundll32.exe','url.dll,FileProtocolHandler'] :
     [process.platform==='darwin'?'open':'xdg-open'];
