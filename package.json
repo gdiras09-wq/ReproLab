@@ -10,12 +10,12 @@
     "type": "git",
     "url": "git+https://github.com/gdiras09-wq/ReproLab.git"
   },
-  "homepage": "https://github.com/gdiras09-wq/ReproLab#readme",
+  "homepage": "https://gdiras09-wq.github.io/ReproLab/",
   "bugs": {
     "url": "https://github.com/gdiras09-wq/ReproLab/issues"
   },
-  "keywords": ["playwright", "testing", "trace", "race-condition", "regression-testing"],
-  "description": "Local Playwright workflow checks, trace analysis and response-order regression tests.",
+  "keywords": ["playwright", "testing", "trace", "race-condition", "regression-testing", "flaky-tests", "browser-testing", "debugging", "test-automation", "developer-tools"],
+  "description": "Reproduce UI race conditions locally by replaying API responses in different orders and exporting Playwright regression tests.",
   "bin": {
     "reprolab": "./src/cli.mjs"
   },

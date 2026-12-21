@@ -2,11 +2,13 @@
 
 [![ReproLab checks](https://github.com/gdiras09-wq/ReproLab/actions/workflows/reprolab.yml/badge.svg?branch=main)](https://github.com/gdiras09-wq/ReproLab/actions/workflows/reprolab.yml)
 
-**Turn a timing-dependent UI bug into a repeatable Playwright test.**
+**Reproduce UI race conditions and turn them into Playwright regression tests.**
 
 A search for `cats` finishes first. An older response for `cat` arrives later and overwrites the result. ReproLab replays the same actions with different response orders, checks the visible text and trims the steps needed to reproduce the mismatch.
 
-[Interactive demo](https://gdiras09-wq.github.io/ReproLab/#demo) · [Install](docs/installation.md) · [Walkthrough](docs/walkthrough.md) · [Reference](docs/reference.md) · [Compatibility](docs/phase-3-compatibility.md)
+[Interactive demo](https://gdiras09-wq.github.io/ReproLab/#demo) · [Watch the 30-second demo](https://gdiras09-wq.github.io/ReproLab/#video) · [Debug a search race](https://gdiras09-wq.github.io/ReproLab/playwright-race-condition.html)
+
+[Install](docs/installation.md) · [Walkthrough](docs/walkthrough.md) · [Reference](docs/reference.md) · [Compatibility](docs/phase-3-compatibility.md)
 
 ![ReproLab showing the search demo with two requests and two possible delivery orders](docs/trace-explorer.png)
 

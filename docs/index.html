@@ -3,7 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ReproLab — Reproduce response-order bugs with Playwright</title>
+  <title>ReproLab — Reproduce UI race conditions with Playwright</title>
+  <link rel="canonical" href="https://gdiras09-wq.github.io/ReproLab/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gdiras09-wq.github.io/ReproLab/">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ReproLab",
+    "url": "https://gdiras09-wq.github.io/ReproLab/",
+    "applicationCategory": "DeveloperApplication",
+    "description": "Replay overlapping API responses in different orders and export a Playwright regression test for a UI race condition.",
+    "license": "https://github.com/gdiras09-wq/ReproLab/blob/main/LICENSE",
+    "screenshot": "https://gdiras09-wq.github.io/ReproLab/search-result.png",
+    "installUrl": "https://www.npmjs.com/package/reprolab",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+  }
+  </script>
   <meta name="description" content="Replay overlapping requests in different orders, isolate a failing sequence and export a Playwright regression test. Run ReproLab locally with npx.">
   <meta name="theme-color" content="#0c0d13">
   <meta property="og:title" content="ReproLab · Make flaky bugs repeatable">
@@ -108,7 +126,8 @@
 </section>
 <section class="wrap start"><div><h2>Try the real replay</h2>
   <p>Run <code>npx reprolab</code> in an empty folder with Node.js and npm. Use Edge on Windows or install Playwright Chromium. Select <strong>Search race demo</strong> and click <strong>Run demo</strong>.</p>
-  <p>Use disposable local apps and synthetic data. Trace replay supports 2–4 overlapping JSON GETs from the same origin and one text assertion.</p></div>
+  <p>Use disposable local apps and synthetic data. Trace replay supports 2–4 overlapping JSON GETs from the same origin and one text assertion.</p>
+  <p><a style="color:#93f9d0" href="./playwright-race-condition.html">How to reproduce a search race condition with Playwright →</a></p></div>
   <a class="guide" href="https://github.com/gdiras09-wq/ReproLab/blob/main/docs/installation.md">Installation guide <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </section>
 </main>

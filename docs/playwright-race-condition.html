@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to reproduce a search race condition with Playwright | ReproLab</title>
+  <meta name="description" content="Debug stale search results by replaying two API responses in opposite orders. Compare the visible text and save the failing case as a Playwright test.">
+  <link rel="canonical" href="https://gdiras09-wq.github.io/ReproLab/playwright-race-condition.html">
+  <link rel="icon" href="./mark.svg">
+  <style>
+    body{background:#0c0d13;color:#d7d8ea;font:18px/1.65 system-ui;margin:0}
+    main{width:min(90%,760px);margin:3rem auto 6rem}
+    a,code{color:#93f9d0}a:hover{color:white}
+    h1,h2{line-height:1.15;color:white;letter-spacing:-.035em}
+    h1{font-size:clamp(2rem,5vw,3.5rem)}h2{margin-top:2em}
+    pre,table{background:#191b2a;border-radius:12px;width:100%;text-align:left}
+    pre{padding:1rem;box-sizing:border-box}td,th{padding:.65rem}
+    table{font-size:clamp(.85rem,3vw,1rem)}li{margin:.6em 0}
+    img{max-width:100%;border-radius:12px;vertical-align:middle}
+  </style>
+</head>
+<body>
+<main>
+  <a href="./"><img src="./mark.svg" width="32" height="32" alt=""> ReproLab</a>
+  <h1>How to reproduce a search race condition with Playwright</h1>
+  <p>You type <code>cat</code>, then <code>cats</code>. The results briefly show <code>cats</code> before switching back to <code>cat</code>. Both requests returned HTTP 200. What changed?</p>
+  <p>The app renders each reply as it arrives. If the older request finishes last, its result replaces the newer one. To test that explanation, keep the inputs and responses the same and change only the delivery order.</p>
+  <p><a href="./#demo">Try both orders in the browser simulation →</a></p>
+  <h2>Run the local example</h2>
+  <p>Use Node.js 24 with npm and a supported browser from the <a href="https://github.com/gdiras09-wq/ReproLab/blob/main/docs/installation.md">installation guide</a>. In an empty folder, run</p>
+  <pre><code>npx reprolab</code></pre>
+  <ol>
+    <li>Open <strong>Trace explorer</strong> and choose <strong>Search race demo</strong>.</li>
+    <li>Click <strong>Run demo</strong>. ReproLab starts a temporary local search app.</li>
+    <li>Compare the two rows under <strong>Response orders</strong>. Request 0 is the earlier search and request 1 is the later one.</li>
+  </ol>
+  <table>
+    <thead><tr><th>Arrival order</th><th>Final text</th><th>Check</th></tr></thead>
+    <tbody>
+      <tr><td>0 → 1</td><td>cats</td><td>Pass</td></tr>
+      <tr><td>1 → 0</td><td>cat</td><td>Mismatch</td></tr>
+    </tbody>
+  </table>
+  <h2>Turn the mismatch into a regression test</h2>
+  <p>When the status reads <strong>Reproduced</strong>, download the <strong>Playwright test</strong>. Inspect how it controls the replies and checks the visible result. The demo targets its sample app. For your own project, generate the test from your own recording.</p>
+  <img src="./search-result.png" loading="lazy" alt="ReproLab showing the passing order, the reversed mismatch and the Playwright test download">
+  <h2>Check your own search page</h2>
+  <p>Record a disposable local app with synthetic data. Choose two to four same-origin JSON GET requests that are all in flight at the same time, and one text assertion. If the first request finishes before the second starts, there is no shared window for this replay.</p>
+  <p>Confirm that the test fails on the affected build. Check whether the app can ignore responses for an outdated query. After changing the code, rerun the same test and check both orders. A pass covers the selected text and orders only.</p>
+  <a href="https://github.com/gdiras09-wq/ReproLab/blob/main/docs/walkthrough.md">Read the full replay walkthrough →</a>
+</main>
+</body>
+</html>

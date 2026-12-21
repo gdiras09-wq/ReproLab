@@ -26,6 +26,23 @@ try{
   // Avoid modifying the host clipboard during tests.
   await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async value=>window.copiedText=value}}));
   await page.goto('http://127.0.0.1:'+server.address().port+'/ReproLab/');
+  const canonical='https://gdiras09-wq.github.io/ReproLab/';
+  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href',canonical);
+  const app=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  expect(app.url).toBe(canonical);
+  const guide=await page.locator('a[href$="playwright-race-condition.html"]').evaluate(link=>link.href);
+  const sitemap=await readFile(new URL('../docs/sitemap.xml',import.meta.url),'utf8');
+  const guideCanonical=new URL(new URL(guide).pathname,canonical).href;
+  for(const url of [canonical,guideCanonical]){
+    expect(sitemap).toContain('<loc>'+url+'</loc>');
+  }
+  const article=await browser.newPage();
+  await article.setViewportSize({width:320,height:800});
+  await article.goto(guide);
+  await expect(article.locator('link[rel=canonical]')).toHaveAttribute('href',guideCanonical);
+  await expect(article.locator('h1')).toContainText('search race condition');
+  expect(await article.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await article.close();
   const video=page.locator('#video video');
   await expect(video).toHaveAttribute('controls','');
   const movie=await page.request.get(await video.locator('source').evaluate(node=>node.src));
