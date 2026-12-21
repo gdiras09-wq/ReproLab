@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReproLab — Reproduce response-order bugs with Playwright</title>
+  <meta name="description" content="Replay overlapping requests in different orders, isolate a failing sequence and export a Playwright regression test. Run ReproLab locally with npx.">
+  <meta name="theme-color" content="#0c0d13">
+  <meta property="og:title" content="ReproLab · Make flaky bugs repeatable">
+  <meta property="og:description" content="Try a search race in your browser. Reproduce it locally with Playwright.">
+  <meta property="og:image" content="https://gdiras09-wq.github.io/ReproLab/search-result.png">
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./landing.css">
+  <script src="./landing.js" defer></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="git" viewBox="0 0 24 24">
+    <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.8-.25.8-.56v-2.16c-3.24.7-3.92-1.37-3.92-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.3-5.3-1.29-5.3-5.75 0-1.27.46-2.31 1.2-3.13-.12-.3-.52-1.48.12-3.09 0 0 .98-.32 3.2 1.19a11.2 11.2 0 0 1 5.82 0c2.22-1.51 3.2-1.19 3.2-1.19.64 1.61.24 2.79.12 3.09a4.5 4.5 0 0 1 1.2 3.13c0 4.47-2.72 5.45-5.31 5.74.42.36.79 1.07.79 2.17v3.17c0 .31.21.67.81.56A11.6 11.6 0 0 0 12 .7Z"/>
+  </symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="replay" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></symbol>
+  <symbol id="cat" viewBox="0 0 24 20">
+    <path fill="currentColor" d="M3 1h2v2h2v2h9V3h2V1h2v9h2v6h-2v2H4v-2H2v-6h1Z"/>
+    <path fill="#151322" d="M6 9h2v3H6zm10 0h2v3h-2zm-5 3h2v2h-2zm-2 2h2v1H9zm4 0h2v1h-2z"/>
+    <path fill="#fff" opacity=".48" d="M4 12h2v1H4zm14 0h2v1h-2zM5 5h1v2H5zm12 0h1v2h-1z"/>
+  </symbol>
+</svg>
+<header><div class="wrap bar">
+  <a class="brand" href="./"><img src="./mark.svg" width="35" height="35" alt="">ReproLab</a>
+  <nav aria-label="Main">
+    <a href="#demo">Demo</a><a href="#tour">Product tour</a>
+    <a href="https://github.com/gdiras09-wq/ReproLab/blob/main/docs/installation.md">Docs</a>
+  </nav>
+  <a class="github" href="https://github.com/gdiras09-wq/ReproLab"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a>
+</div></header>
+<main>
+<div class="hero"><div class="wrap split">
+  <div class="pitch">
+    <a class="release" href="https://github.com/gdiras09-wq/ReproLab/releases/tag/v1.0.0-rc.2"><i></i>v1.0.0-rc.2 <span>Release candidate</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <h1>Make flaky bugs<br><em>repeatable.</em></h1>
+    <p>Replay API responses in different orders. Find the sequence that breaks your UI and turn it into a Playwright regression test.</p>
+    <div class="actions">
+      <button id="install" aria-label="Copy install command, npx reprolab"><span aria-hidden="true">$</span><code>npx reprolab</code><svg aria-hidden="true"><use href="#copy"/></svg></button>
+      <a href="https://github.com/gdiras09-wq/ReproLab/blob/main/docs/walkthrough.md">Walkthrough <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="meta" id="copied" role="status">Node.js 24 recommended <b>·</b> Runs locally <b>·</b> MIT</div>
+  </div>
+  <section id="demo" aria-label="Interactive search race simulation">
+    <div class="demoTop"><div class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h6l3-9 4 18 3-9h6"/></svg>Interactive demo</div><span>Simulation</span></div>
+    <div class="demoBody">
+      <h2>Search race</h2>
+      <p>You typed <code>cat</code>, then <code>cats</code>. Which result wins?</p>
+      <div class="controls">
+        <div class="switch" role="group" aria-label="Response delivery order">
+          <button id="normal" aria-pressed="false">In order</button>
+          <button id="reversed" aria-pressed="true">Reversed</button>
+        </div>
+        <button id="play"><svg aria-hidden="true"><use href="#replay"/></svg>Replay</button>
+      </div>
+      <div class="plot" aria-hidden="true">
+        <div class="labels"><span>Request</span><span>Response</span></div>
+        <div class="track">
+          <div class="nodes"><span class="older">cat</span><span class="newer">cats</span></div>
+          <svg id="wires" viewBox="0 0 300 100" preserveAspectRatio="none">
+            <path id="first" d="M0 16 H62 C155 16 145 84 238 84 H300"/>
+            <path id="gap" d="M0 84 H62 C155 84 145 16 238 16 H300"/>
+            <path id="second" d="M0 84 H62 C155 84 145 16 238 16 H300"/>
+            <circle id="dot1" r="5" cx="0" cy="16"/><circle id="dot2" r="5" cx="0" cy="84"/>
+          </svg>
+          <div class="nodes" id="arrivals"><span class="newer">cats</span><span class="older">cat</span></div>
+        </div>
+      </div>
+      <div class="outcome" aria-live="polite" aria-atomic="true">
+        <div><small>Expected</small><strong class="newer"><svg aria-hidden="true"><use href="#cat"/></svg>cats</strong></div>
+        <div><small>Rendered</small><strong id="actual" class="older"><svg aria-hidden="true"><use href="#cat"/></svg><span>cat</span></strong></div>
+        <b id="verdict">Mismatch</b>
+      </div>
+      <p id="reason">The older response arrived last and overwrote “cats”.</p>
+      <noscript>Enable JavaScript to change the order or replay this example.</noscript>
+    </div>
+  </section>
+</div></div>
+<section id="tour" class="wrap">
+  <div class="eyebrow">Product tour</div>
+  <div class="tourHead"><h2>Inside ReproLab</h2>
+    <div class="switch" role="group" aria-label="Product screenshots">
+      <button data-view="trace" aria-pressed="true">Trace explorer</button>
+      <button data-view="project" aria-pressed="false">Project check</button>
+      <button data-view="workflow" aria-pressed="false">Workflows</button>
+    </div>
+  </div>
+  <p id="caption" aria-live="polite">Compare delivery orders and export a failing Playwright test with a Markdown issue draft.</p>
+  <a id="screen" href="./search-result.png" target="_blank" rel="noopener"><img src="./search-result.png" alt="Search demo showing one pass and one mismatch. Open full screenshot." width="1320" height="1010"></a>
+</section>
+<section class="wrap start"><div><h2>Try the real replay</h2>
+  <p>Run <code>npx reprolab</code> in an empty folder with Node.js and npm. Use Edge on Windows or install Playwright Chromium. Select <strong>Search race demo</strong> and click <strong>Run demo</strong>.</p>
+  <p>Use disposable local apps and synthetic data. Trace replay supports 2–4 overlapping JSON GETs from the same origin and one text assertion.</p></div>
+  <a class="guide" href="https://github.com/gdiras09-wq/ReproLab/blob/main/docs/installation.md">Installation guide <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="./"><img src="./mark.svg" width="26" height="26" alt="">ReproLab</a><a href="https://www.npmjs.com/package/reprolab">npm</a><a href="https://github.com/gdiras09-wq/ReproLab/issues/new?template=feedback.yml">Feedback</a><a href="https://github.com/gdiras09-wq/ReproLab/blob/main/LICENSE">MIT license</a></footer>
+</body></html>

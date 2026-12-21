@@ -26,6 +26,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node examples/dashboard-check.mjs
       - run: node examples/layout-check.mjs
+      - run: node examples/landing-check.mjs
       - run: npm run test:studio
       - run: npm run test:project
       - run: npm run test:workflow

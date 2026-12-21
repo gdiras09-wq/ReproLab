@@ -19,6 +19,8 @@ Include a small synthetic reproduction, expected behavior and a regression test.
 
 ## Documentation
 
+The public site is served from `docs/` on `main`. Use relative asset paths so the site works under `/ReproLab/`. Run `node examples/landing-check.mjs` to check the interactive example, navigation and screenshots in a local browser. Keep private files out of `docs/`.
+
 Keep the [README](README.md) focused on the first run. Put setup issues in the [installation guide](docs/installation.md), examples in the [walkthrough](docs/walkthrough.md) and detailed behavior in the [reference](docs/reference.md).
 
 Run `npm run docs:screenshots` to refresh the trace preview, reproduced result and project check screenshots. The script starts the dashboard in a new directory with an empty library and uses the bundled example. For the workflow screenshot, run `npm run test:workflow`, inspect the printed folder and review `workflow.png` before copying it into `docs/`. Run `npm test` after all images are in place.
