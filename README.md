@@ -54,6 +54,14 @@ Fixed build: PASS
 
 The failing result on the first build confirms that the test catches the known bug. Follow the [illustrated walkthrough](docs/walkthrough.md) to interpret the evidence and try your own app.
 
+## Help test RC2
+
+After the search demo, can you tell which response left the wrong text on screen? If you stopped earlier, tell us which step got in the way.
+
+[Share first-run feedback](https://github.com/gdiras09-wq/ReproLab/issues/new?template=feedback.yml) · [Report a bug](https://github.com/gdiras09-wq/ReproLab/issues/new?template=bug.yml) · [Browse issues](https://github.com/gdiras09-wq/ReproLab/issues)
+
+Issues are public. Describe the steps with sample data and leave out private URLs, credentials, trace ZIPs and reports.
+
 ## Scope and privacy
 
 - Trace replay supports one browser context, one page navigation, two to four distinct overlapping same-origin JSON GET responses and one positive text assertion. See the [recording requirements](docs/reference.md#run-a-trace).

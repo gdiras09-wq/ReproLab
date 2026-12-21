@@ -2,6 +2,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 
+test('README and contributor links point to existing GitHub issue forms',async()=>{
+  const root=new URL('../',import.meta.url);
+  for(const file of ['README.md','CONTRIBUTING.md']){
+    const doc=await readFile(new URL(file,root),'utf8');
+    const forms=[...doc.matchAll(/https:\/\/github\.com\/gdiras09-wq\/ReproLab\/issues\/new\?template=([\w-]+\.yml)/g)].map(m=>m[1]);
+    assert.deepEqual(forms.sort(),['bug.yml','feedback.yml']);
+    for(const name of forms){
+      const source=await readFile(new URL('.github/ISSUE_TEMPLATE/'+name,root),'utf8');
+      assert.match(source,/public/i);
+      assert.match(source,/credentials/i);
+    }
+  }
+});
+
 test('documentation links, screenshots and npm scripts resolve',async()=>{
   const root=new URL('../',import.meta.url);
   const pkg=JSON.parse(await readFile(new URL('package.json',root),'utf8'));

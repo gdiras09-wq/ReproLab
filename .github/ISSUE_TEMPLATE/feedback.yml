@@ -1,0 +1,43 @@
+name: First-run feedback
+description: Tell us what worked, what was confusing or what stopped you.
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A short answer is enough. This form is public. Leave out personal details, private URLs, credentials, recordings and reports.
+  - type: dropdown
+    id: task
+    attributes:
+      label: What did you try?
+      options:
+        - Installing or starting ReproLab
+        - Running the search race demo
+        - Replaying my own trace
+        - Checking a local project
+        - Building or replaying a workflow
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: How far did you get?
+      options:
+        - I got a result and understood it
+        - I got a result but could not interpret it
+        - I stopped before getting a result
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: What should we keep or change?
+      description: Name one step that helped, confused you or was missing. What would you have wanted to do next?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and setup, if known
+      placeholder: "ReproLab 1.0.0-rc.2 on macOS with Chromium"

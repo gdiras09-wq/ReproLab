@@ -1,0 +1,54 @@
+name: Bug report
+description: Report an unexpected result with a small, repeatable example.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Use synthetic data. Keep trace ZIPs, reports, screenshots, private URLs and credentials out of the issue.
+        For setup problems, check the [installation guide](https://github.com/gdiras09-wq/ReproLab/blob/main/docs/installation.md) first.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the ReproLab version, operating system, Node version and browser if known.
+      placeholder: "1.0.0-rc.2, Windows 11, Node 24, Edge"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did it happen?
+      options:
+        - Installation or startup
+        - Trace explorer
+        - Project check
+        - Workflows
+        - CLI or generated test
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Include the command or actions, a minimal example and how often the problem occurs.
+      placeholder: |
+        1. Run npx reprolab@1.0.0-rc.2
+        2. Select Search race demo and click Run demo.
+        3. Repeat three times.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened instead?
+      description: Include the status and a short redacted error if available. Mention any blocked requests or service worker warnings.
+    validations:
+      required: true
